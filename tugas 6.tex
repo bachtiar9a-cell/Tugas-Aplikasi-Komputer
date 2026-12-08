@@ -1,0 +1,1200 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{EMT untuk Kalkulus}
+\eulersubheading{1. Fungsi}
+\begin{eulercomment}
+Teori: Fungsi\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f: A \rightarrow B
+\]
+\end{eulerformula}
+\begin{eulercomment}
+memasangkan setiap x di A dengan tepat satu f(x) di B. Jenis fungsi
+yang dibahas: aljabar, trigonometri, eksponensial, logaritma, dan
+komposisi\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(f \circ g)(x) = f(g(x)).
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tiga cara mendefinisikan fungsi di EMT:\\
+:= untuk fungsi numerik.\\
+\&= untuk fungsi simbolik yang tetap bisa dihitung numerik.\\
+\&\&= untuk fungsi simbolik murni.
+
+\end{eulercomment}
+\eulersubheading{Latihan: lima fungsi berbeda jenis}
+\begin{eulerprompt}
+>function f1(x) := x^3-3*x+2
+>function f2(x) := sin(x)+cos(2*x)
+>function f3(x) := exp(-x^2)
+>function f4(x) := log(x^2+1)
+>function f5(x) := (x^2-1)/(x+2) 
+>f1(2), f2(pi/2), f3(0), f4(1), f5(1)
+\end{eulerprompt}
+\begin{euleroutput}
+  4
+  0
+  1
+  0.69314718056
+  0
+\end{euleroutput}
+\begin{eulerprompt}
+>f1(-2:2)  
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  4,  2,  0,  4]
+\end{euleroutput}
+\begin{eulerprompt}
+>aspect(1.5); plot2d("f1(x)",-3,3):
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-003.png}
+\begin{eulerprompt}
+>plot2d("f2(x)",-2*pi,2*pi):
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-004.png}
+\begin{eulercomment}
+Hasil:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f1(2) = 4, f2(p/2) = 1 - 1 = 0, f3(0) = 1, f4(1) = log 2 \approx 0.693, f5(1) = 0.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk f5, grafik memiliki asimtot tegak di\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x = -2.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Komposisi.}
+\begin{eulerprompt}
+>function f(x) &= x^2+1; function g(x) &= sqrt(x);
+>function h(x) &= f(g(x)); $'h(x)=h(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+h\left(x\right)=x+1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function k(x) &= g(f(x)); $'k(x)=k(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+k\left(x\right)=\sqrt{x^2+1}
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+h(x) = x + 1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+(untuk x = 0), sedangkan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+k(x) = \sqrt{(x^2+1)}.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f \circ g \neq g \circ f,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+komposisi tidak komutatif.
+
+\end{eulercomment}
+\eulersubheading{Fungsi dua variabel.}
+\begin{eulerprompt}
+>function F(x,y) := x^2-y^2    
+>function G(x,y) := sin(x)*cos(y)
+>F(1,2), G(pi/2,0)
+\end{eulerprompt}
+\begin{euleroutput}
+  -3
+  1
+\end{euleroutput}
+\begin{eulerprompt}
+>plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi):
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-012.png}
+\begin{eulerprompt}
+>plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi):
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-013.png}
+\begin{eulercomment}
+Hasil:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+F(1,2) = -3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+G(p/2, 0) = 1.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{2. Limit Fungsi}
+\begin{eulercomment}
+Teori.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+lim_{x \rightarrow a} f(x) = L 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+berarti f(x) mendekati L bila x mendekati a. Limit ada jika limit kiri
+dan limit kanan sama. Di EMT: limit(ekspresi, x, a), dengan opsi plus
+(kanan) atau minus (kiri), dan inf/minf untuk tak hingga.
+
+\begin{eulercomment}
+\eulerheading{Latihan: limit, nilai di tak hingga, dan grafik}
+\begin{eulerprompt}
+>$showev('limit((x^2-4)/(x-2),x,2))  
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 2}{\frac{x^2-4}{x-2}}=4
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit((1-cos(x))/x^2,x,0)) 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 0}{\frac{1-\cos x}{x^2}}=\frac{1}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit(sin(3*x)/x,x,0))           
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 0}{\frac{\sin \left(3\,x\right)}{x}}=3
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit((1+2/x)^x,x,inf))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow \infty }{\left(\frac{2}{x}+1\right)^{x}}=e^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit((3*x^2+1)/(x^2-5),x,inf))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow \infty }{\frac{3\,x^2+1}{x^2-5}}=3
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit(1/x,x,0,plus))  
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\downarrow 0}{\frac{1}{x}}=\infty 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit(1/x,x,0,minus)) 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\uparrow 0}{\frac{1}{x}}= -\infty 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("(x^2-4)/(x-2)",0,4); plot2d(2,4,>points,style="ow",>add):
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-024.png}
+\begin{eulerprompt}
+>plot2d("(1-cos(x))/x^2",-pi,pi); plot2d(0,1/2,>points,style="ow",>add):
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-025.png}
+\begin{eulercomment}
+Penjelasan: Limit pertama berbentuk 0/0. Setelah pemfaktoran,
+(x-2)(x+2)/(x-2) = x+2 sehingga limitnya 4. Grafiknya berupa garis y =
+x+2 dengan satu lubang di (2, 4), yang ditandai lingkaran. Pada limit
+1/x, limit kiri dan kanan berbeda\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(+\infty dan -\infty),
+\]
+\end{eulerformula}
+\begin{eulercomment}
+sehingga limit dua sisi di x = 0 tidak ada.\\
+\end{eulercomment}
+\eulersubheading{3. Turunan Fungsi}
+\begin{eulercomment}
+Teori:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f'(x) = lim_{h \rightarrow 0} (f(x+h) - f(x))/h.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Berikut penjelasan tiga hasil limit.\\
+a) Turunan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^n.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan teorema binomial,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(x+h)^n = x^n + n x^{n-1} h + C(n,2) x^{n-2} h^2 + \dots + h^n
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Maka\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{(x+h)^n - x^n}{h} = n x^{n-1} + C(n,2) x^{n-2} h + \dots + h^{n-1}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+. Saat \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+h \rightarrow 0, 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+semua suku yang memuat h hilang, sehingga hasilnya n x\textasciicircum{}\{n-1\}\\
+b) Turunan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+sin x.
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+sin(x+h) = sin x cos h + cos x sin h.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Maka\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(sin(x+h) - sin x)/h = sin x  (cos h - 1)/h + cos x  (sin h)/h.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Karena\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+lim (sin h)/h = 1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+lim (cos h - 1)/h = 0,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+hasilnya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+cos x.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+c) Turunan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+log x.
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+(log(x+h) - log x)/h = (1/h) log(1 + h/x) = (1/x)  log((1+h/x)^(x/h)).
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Saat\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+h \rightarrow 0, (1+h/x)^(x/h) \rightarrow e
+\]
+\end{eulerformula}
+\begin{eulercomment}
+(dari limit\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(1+1/u)^u = e),
+\]
+\end{eulerformula}
+\begin{eulercomment}
+sehingga hasilnya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(1/x) log e = 1/x.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Latihan: lima fungsi, turunan lewat limit, dan grafik
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(((x+h)^3-x^3)/h,h,0))    
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{h\rightarrow 0}{\frac{\left(x+h\right)^3-x^3}{h}}=3\,x^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit((cos(x+h)-cos(x))/h,h,0))  
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{h\rightarrow 0}{\frac{\cos \left(x+h\right)-\cos x}{h}}=-  \sin x
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit((sqrt(x+h)-sqrt(x))/h,h,0))       
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{h\rightarrow 0}{\frac{\sqrt{x+h}-\sqrt{x}}{h}}=\frac{1}{2\,  \sqrt{x}}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit((1/(x+h)^2-1/x^2)/h,h,0)) 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{h\rightarrow 0}{\frac{\frac{1}{\left(x+h\right)^2}-\frac{1}{x  ^2}}{h}}=-\frac{2}{x^3}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) &= x*exp(x); function df(x) &= diff(f(x),x); $'df(x)=df(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it df}\left(x\right)=x\,e^{x}+e^{x}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d(["f(x)","df(x)"],-3,1,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-048.png}
+\begin{eulercomment}
+Untuk\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x) = x e^x, f'(x) = (x+1) e^x.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Titik\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f'(x) = 0 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+di \\
+late: x = -1\\
+adalah titik minimum f, yang terlihat pada grafik: kurva merah
+memotong sumbu x tepat di titik terendah kurva biru.\\
+erbedaan diff dan diffc. Pada notebook, diff(f,3) dan diffc(f,3)
+memberi hasil 1198.329 dan 1198.729. Keduanya numerik. diffc memakai
+selisih terpusat\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(f(x+h) - f(x-h))/(2h),
+\]
+\end{eulerformula}
+\begin{eulercomment}
+yang galatnya lebih kecil, sedangkan diff memakai selisih satu sisi.
+Nilai eksak 1198.7286 lebih dekat ke diffc.
+
+Aplikasi: titik ekstrem. Selesaikan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f'(x) = 0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan solve.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= x^3-3*x; function df(x) &= diff(f(x),x);
+>solve("df(x)",1,2,0) 
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+\end{euleroutput}
+\eulersubheading{4. Integral Tak Tentu}
+\begin{eulercomment}
+eori. F adalah antiturunan f bila\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+F' = f,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int f dx = F(x) + C.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Rumus dasar:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int x^n dx = x^{n+1}/(n+1) + C (n \neq -1), \int 1/x dx = log|x| + C, \int e^x dx = e^x + C, \int sin x dx = -cos x + C.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Latihan: lima fungsi dan fungsi tanpa antiturunan elementer}
+\begin{eulerprompt}
+>$showev('integrate(3*x^2+2*x,x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {3\,x^2+2\,x}{\;dx}=x^3+x^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(cos(2*x),x)) 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {\cos \left(2\,x\right)}{\;dx}=\frac{\sin \left(2\,x\right)}{2  }
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(x*exp(x),x)) 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {x\,e^{x}}{\;dx}=\left(x-1\right)\,e^{x}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(1/(x^2+4),x))  
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {\frac{1}{x^2+4}}{\;dx}=\frac{\arctan \left(\frac{x}{2}\right)  }{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(log(x),x))    
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {\log x}{\;dx}=x\,\log x-x
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(exp(-x^2),x))  
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {e^ {- x^2 }}{\;dx}=\frac{\sqrt{\pi}\,\mathrm{erf}\left(x  \right)}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(sin(x)/x,x)) 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {\frac{\sin x}{x}}{\;dx}=\frac{i\,{\it gamma\_\_incomplete}  \left(0 , -i\,x\right)-i\,{\it gamma\_\_incomplete}\left(0 , i\,x  \right)}{2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tiga fungsi tanpa antiturunan elementer:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+e^(-x^2), sin(x)/x, dan x^x.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk fungsi pertama, Maxima memakai fungsi galat erf. Untuk dua
+lainnya, integral tentunya hanya dapat dihampiri secara numerik (lihat
+bagian 5).
+
+Grafik antiturunan: untuk\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x) = cos(2x),
+\]
+\end{eulerformula}
+\begin{eulercomment}
+gambarkan f dan F bersama-sama.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(["cos(2*x)","sin(2*x)/2"],-pi,pi,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-065.png}
+\eulersubheading{5. Integral Tentu dan Aplikasinya}
+\begin{eulercomment}
+Teori. Teorema Dasar Kalkulus: \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int_{a}^{b} f(x) dx = F(b) - F(a).
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Secara geometri, integral tentu adalah luas bertanda di bawah kurva.
+Jumlah Riemann dengan lebar subinterval\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\Delta x 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+mendekati integral saat \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\Delta x \rightarrow 0.
+\]
+\end{eulerformula}
+\eulersubheading{Latihan: integral tentu eksak dan numerik}
+\begin{eulerprompt}
+>$showev('integrate(x^2*exp(x),x,0,1)) 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int_{0}^{1}{x^2\,e^{x}\;dx}=e-2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(1/(1+x^2),x,0,1))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int_{0}^{1}{\frac{1}{x^2+1}\;dx}=\frac{\pi}{4}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>integrate("exp(-x^2)",0,1)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.746824132812
+\end{euleroutput}
+\begin{eulerprompt}
+>integrate("sin(x)/x",0,pi) 
+\end{eulerprompt}
+\begin{euleroutput}
+  1.85193705198
+\end{euleroutput}
+\begin{eulerprompt}
+>integrate("x^x",0,1)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.783430510712
+\end{euleroutput}
+\begin{eulercomment}
+Integral yang tidak punya antiturunan elementer dihitung dengan
+kuadratur numerik. Hasil jumlah Riemann pada notebook (0.78349 untuk\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^x
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\Delta x = 0.01)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+cukup dekat dengan nilai kuadratur 0.783431. Memperkecil\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\Delta x
+\]
+\end{eulerformula}
+\begin{eulercomment}
+menurunkan selisihnya.\\
+uas daerah antara dua kurva. Kurva\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y = x^2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y = x + 2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+berpotongan di \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x = -1 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x = 2.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("x^2",-2,3); plot2d("x+2",>add);
+>$showev('integrate((x+2)-x^2,x,-1,2)) 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int_{-1}^{2}{-x^2+x+2\;dx}=\frac{9}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>integrate("(x+2)-x^2",-1,2)
+\end{eulerprompt}
+\begin{euleroutput}
+  4.5
+\end{euleroutput}
+\begin{eulercomment}
+Penyelesaian:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2 = x + 2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+memberi\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2 - x - 2 = 0,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+yaitu\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(x-2)(x+1) = 0.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Di antara kedua titik, garis berada di atas parabola, sehingga luas =\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int_{-1}^{2}(x + 2 - x^2) dx = 9/2.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk mengarsir daerah, gunakan pola plot2d(x\textbar{}xi, ..., \textgreater{}filled, ...)
+seperti pada notebook.
+
+Volume benda putar.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+V = \int_{a}^{b}\pi f(x)^2 dx.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x) = \sqrt x, 0 \le x \le 4:
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(%pi*(sqrt(x))^2,x,0,4)) 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\pi\,\int_{0}^{4}{x\;dx}=8\,\pi
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("sqrt(x)",0,4); plot2d("-sqrt(x)",>add):
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-086.png}
+\begin{eulercomment}
+Hasilnya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+V = \pi \int_{0}^{4} x dx = 8\pi\approx 25.13.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk menggambar bendanya, gunakan plot3d dengan permukaan parametrik,
+misalnya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x = t, y = \sqrt t cos \theta, z = \sqrt t sin \theta.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Panjang kurva.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+S = \int_{a}^{b} \sqrt(1 + f'(x)^2) dx.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y = x^(3/2), 0 = x = 4:
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(sqrt(1+diff(x^(3/2),x)^2),x,0,4))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int_{0}^{4}{\sqrt{\frac{9\,x}{4}+1}\;dx}=\frac{8\,10^{\frac{3}{2}}  }{27}-\frac{8}{27}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>integrate("sqrt(1+9*x/4)",0,4)
+\end{eulerprompt}
+\begin{euleroutput}
+  9.07341528939
+\end{euleroutput}
+\begin{eulercomment}
+Hasil eksaknya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(8/27)(10^(3/2) - 1) \approx 9.0734.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Kurvatur. Untuk\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y = f(x), K = f"/(1+f^{12})^(3/2).
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y = x^3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+di x = 1: f' = 3, f" = 6, sehingga\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+K= 6/10^(3/2) \approx 0.1897.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) &= x^3;
+>function k(x) &= diff(f(x),x,2)/(1+diff(f(x),x)^2)^(3/2);
+>k(1)  
+\end{eulerprompt}
+\begin{euleroutput}
+  0.18973665961
+\end{euleroutput}
+\begin{eulercomment}
+Satu kurva yang sama dapat dinyatakan dalam empat bentuk: kartesius y
+= f(x), kutub\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+r = r(\theta),
+\]
+\end{eulerformula}
+\begin{eulercomment}
+parametrik (x(t), y(t)), dan implisit F(x,y) = 0. Hitung\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+K
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan rumus masing-masing bentuk di notebook. Hasilnya harus sama.
+
+\begin{eulercomment}
+\eulerheading{6. Barisan dan Deret}
+\begin{eulercomment}
+Teori. Barisan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+{a_n}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+konvergen ke L bila\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a_n \rightarrow L
+\]
+\end{eulerformula}
+\begin{eulercomment}
+saat\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+n \rightarrow \infty.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Deret\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sum {a_n}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+konvergen bila barisan jumlah parsial\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+S_n
+\]
+\end{eulerformula}
+\begin{eulercomment}
+konvergen. Deret geometri\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sum {ar}^k
+\]
+\end{eulerformula}
+\begin{eulercomment}
+konvergen ke a/(1-r) bila \textbar{}r\textbar{} \textless{} 1. Deret harmonik\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sum1/k
+\]
+\end{eulerformula}
+\begin{eulercomment}
+divergen, sedangkan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sum1/k^2 = \pi^2/6.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>n=1:10; a=1/n; a  
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  0.5,  0.333333,  0.25,  0.2,  0.166667,  0.142857,  0.125,
+  0.111111,  0.1]
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('limit(n/(n+1),n,inf))    
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{n\rightarrow \infty }{\frac{n}{n+1}}=1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>sequence("x[n-1]/2+1",[1],12)   
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  1,  1.5,  1.75,  1.875,  1.9375,  1.96875,  1.98438,  1.99219,
+  1.99609,  1.99805,  1.99902]
+\end{euleroutput}
+\begin{eulerprompt}
+>cumsum(1/(1:10)^2)  
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  1.25,  1.36111,  1.42361,  1.46361,  1.49139,  1.5118,  1.52742,
+  1.53977,  1.54977]
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('sum(1/2^k,k,0,inf))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sum_{k=0}^{\infty }{\frac{1}{2^{k}}}=\sum_{k=0}^{\infty }{\frac{1  }{2^{k}}}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('sum(1/k^2,k,1,inf))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sum_{k=1}^{\infty }{\frac{1}{k^2}}=\sum_{k=1}^{\infty }{\frac{1}{k  ^2}}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('sum(k^2,k,1,n))   
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sum_{k=1}^{n}{k^2}=\sum_{k=1}^{n}{k^2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d(cumsum(1/(1:50)^2)):
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-110.png}
+\begin{eulercomment}
+Catatan: beberapa deret di notebook (misalnya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sum{1/n!}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan deret ganti tanda) tidak dihitung otomatis oleh sum Maxima.Untuk\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sum{1/n!}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+hasil yang benar adalah e. Dalam kasus ini cukup tulis jumlah parsial
+secara numerik: sum(1/(0:15)!), yang menghasilkan 2.71828182846.
+
+Deret Taylor.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x) = \sum{f^{(k)}(a)(x-a)^k/k!}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$'sin(x)=taylor(sin(x),x,0,7)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sin x=-\frac{x^7}{5040}+\frac{x^5}{120}-\frac{x^3}{6}+x
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d(["sin(x)",&taylor(sin(x),x,0,3),&taylor(sin(x),x,0,7)],-4,4,color=1:3):
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-115.png}
+\begin{eulercomment}
+Polinom Taylor derajat 7 sangat dekat dengan sin x di sekitar 0, dan
+menjauh bila \textbar{}x\textbar{} membesar. Ini memperlihatkan bahwa hampiran Taylor
+bersifat lokal.
+
+\end{eulercomment}
+\eulersubheading{7. Fungsi Multivariabel}
+\begin{eulercomment}
+Teori. Fungsi f(x,y) memiliki turunan parsial\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f_n
+\]
+\end{eulerformula}
+\begin{eulercomment}
+(turunkan terhadap x, y dianggap konstan) dan f\_y. Gradien\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\Delta f = (f_n, f_y).
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Titik kritis diperoleh dari\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\Delta f = 0.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Integral lipat dua\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int \int f dA
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dihitung sebagai integral berulang.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x,y) &= x^2-y^2+x*y
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2          2
+                             - y  + x y + x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>fx &= diff(f(x,y),x), fy &= diff(f(x,y),y) 
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 y + 2 x
+  
+  
+                                 x - 2 y
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot3d("x^2-y^2+x*y",-2,2,-2,2):
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-120.png}
+\begin{eulerprompt}
+>plot2d("x^2-y^2+x*y",-2,2,-2,2,level="auto"): 
+\end{eulerprompt}
+\eulerimg{17}{images/tugas 6-121.png}
+\begin{eulercomment}
+Solusi sistem 2x + y = 0 dan x - 2y = 0 hanya (0,0). Hessian:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f_{xx} = 2, f_{yy} = -2, f_{x}y = 1,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+sehingga\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+D = (2)(-2) - 1^2 = -5 < 0.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi (0,0) adalah titik pelana.
+
+Integral lipat dua.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int_{0}^{1} \int_{0}^{2} xy dy dx:
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(integrate(x*y,y,0,2),x,0,1))     
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+2\,\int_{0}^{1}{x\;dx}=1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Integral dalam: \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int_{0}^{2} xy dy = 2x. 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Lalu \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int_{0}^{1} 2x dx = 1.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+olume di bawah permukaan. Volume di bawah \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+z = x^2 + y^2 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+di atas persegi [0,1]×[0,1]:\\
+ntegral lipat dua.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int_{0}^{1} \int_{0}^{2} xy dy dx:
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(integrate(x^2+y^2,y,0,1),x,0,1))  
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{\int_{0}^{1}{3\,x^2+1\;dx}}{3}=\frac{2}{3}
+\]
+\end{eulerformula}
+\end{eulernotebook}
+\end{document}

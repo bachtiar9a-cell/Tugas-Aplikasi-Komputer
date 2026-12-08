@@ -1,0 +1,511 @@
+\documentclass{article}
+
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulersubheading{1. Statistika deskriptif}
+\begin{eulercomment}
+Teori. Rata-rata sampel adalah jumlah data dibagi banyak data.
+Simpangan baku sampel dev memakai pembagi n - 1. Median adalah nilai
+tengah data terurut. Kuartil membagi data terurut menjadi empat bagian
+sama banyak. Diagram kotak-garis (box plot) menampilkan median,
+kuartil Q1 dan Q3, nilai minimum dan maksimum, serta pencilan.
+\end{eulercomment}
+\begin{eulerprompt}
+>M=[1000,1004,998,997,1002,1001,998,1004,998,997];
+>mean(M), dev(M)
+\end{eulerprompt}
+\begin{euleroutput}
+  999.9
+  2.72641400622
+\end{euleroutput}
+\begin{eulerprompt}
+>aspect(1.75); boxplot(M): 
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-001.png}
+\begin{eulercomment}
+Peluang dari distribusi normal. Semua fungsi distribusi di Euler
+berakhiran ...dis dan menghitung fungsi distribusi kumulatif (peluang
+sampai nilai x):\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+normaldis(x,m,d)=\int_{-\infty}^{x}\frac{1}{d \sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}dt
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Peluang nilai lebih besar dari 1005, dengan anggapan data
+berdistribusi normal:
+\end{eulercomment}
+\begin{eulerprompt}
+>(1-normaldis(1005,mean(M),dev(M)))*100 
+\end{eulerprompt}
+\begin{euleroutput}
+  3.07010364841
+\end{euleroutput}
+\begin{eulerprompt}
+>print((1-normaldis(1005,mean(M),dev(M)))*100,2,unit=" %")
+\end{eulerprompt}
+\begin{euleroutput}
+        3.07 %
+\end{euleroutput}
+\begin{eulercomment}
+Distribusi frekuensi\\
+Untuk data berkelompok (banyak pria menurut rentang tinggi badan),
+tabel disusun dari batas bawah (BB), batas atas (BA), dan frekuensi.
+Tanda \textbar{} memisahkan kolom, dan writetable dengan opsi labc menulis
+tabel dengan judul kolom.
+\end{eulercomment}
+\begin{eulerprompt}
+>r=155.5:4:187.5; v=[22,71,136,169,139,71,32,8];
+>plot2d(r,v,a=150,b=200,c=0,d=190,bar=1,style="\(\backslash\)/"):
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-003.png}
+\begin{eulerprompt}
+>T:=r[1:8]' | r[2:9]' | v'; writetable(T,labc=["BB","BA","Frek"])
+\end{eulerprompt}
+\begin{euleroutput}
+          BB        BA      Frek
+       155.5     159.5        22
+       159.5     163.5        71
+       163.5     167.5       136
+       167.5     171.5       169
+       171.5     175.5       139
+       175.5     179.5        71
+       179.5     183.5        32
+       183.5     187.5         8
+\end{euleroutput}
+\begin{eulerprompt}
+>(T[,1]+T[,2])/2 
+\end{eulerprompt}
+\begin{euleroutput}
+          157.5 
+          161.5 
+          165.5 
+          169.5 
+          173.5 
+          177.5 
+          181.5 
+          185.5 
+\end{euleroutput}
+\begin{eulerprompt}
+>M=fold(r,[0.5,0.5])
+\end{eulerprompt}
+\begin{euleroutput}
+  [157.5,  161.5,  165.5,  169.5,  173.5,  177.5,  181.5,  185.5]
+\end{euleroutput}
+\begin{eulerprompt}
+>\{m,d\}=meandev(M,v); m, d 
+\end{eulerprompt}
+\begin{euleroutput}
+  169.901234568
+  5.98912964449
+\end{euleroutput}
+\begin{eulercomment}
+meandev(M,v) menghitung rata-rata dan simpangan baku dengan frekuensi
+v sebagai bobot. Kurva normal dengan rata-rata m dan simpangan baku d
+dapat ditambahkan di atas diagram batang. Kerapatannya bernilai antara
+0 dan 1, sehingga dikalikan 4 kali banyak data (4 adalah lebar kelas).
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("qnormal(x,m,d)*sum(v)*4",xmin=min(r),xmax=max(r),thickness=3,add=1):
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-004.png}
+\eulersubheading{2. Distribusi dan simulasi}
+\begin{eulercomment}
+Sampel normal. Dengan plot2d mudah menggambar distribusi data hasil
+simulasi lalu membandingkannya dengan kurva sebenarnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>p=normal(1,1000);  
+>plot2d(p,distribution=20,style="\(\backslash\)/"); 
+>plot2d("qnormal(x,0,1)",add=1):
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-005.png}
+\begin{eulercomment}
+Perhatikan perbedaan antara histogram (sampel) dan kurva (distribusi
+sebenarnya). Jalankan ulang ketiga perintah untuk melihat sampel lain.
+Sepuluh simulasi 1000 data dapat dibandingkan sekaligus dengan diagram
+kotak-garis:
+\end{eulercomment}
+\begin{eulerprompt}
+>p=normal(10,1000); boxplot(p):
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-006.png}
+\begin{eulercomment}
+Bilangan bulat acak. Simulasi pelemparan dadu:
+\end{eulercomment}
+\begin{eulerprompt}
+>k=intrandom(1,6000,6);
+>columnsplot(getmultiplicities(1:6,k)); ygrid(1000,color=red):
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-007.png}
+\begin{eulercomment}
+intrandom(n,m,k) menghasilkan bilangan bulat acak seragam dari 1
+sampai k. Untuk distribusi diskrit lain gunakan randpint, misalnya
+peluang 1, 2, 3 berturut-turut 0.4, 0.1, 0.5:
+\end{eulercomment}
+\begin{eulerprompt}
+>randpint(1,1000,[0.4,0.1,0.5]); getmultiplicities(1:3,%)
+\end{eulerprompt}
+\begin{euleroutput}
+  [378,  102,  520]
+\end{euleroutput}
+\begin{eulercomment}
+Distribusi eksponensial. Peubah acak kontinu X berdistribusi
+eksponensial jika fungsi kerapatannya:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f_X(x)=\lambda e^{-\lambda x},\quad x>0,\ \lambda>0,\qquad \lambda=\frac{1}{\mu}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Di sini µ adalah rata-rata, dan ditulis X ~ Eksponensial\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(\lambda).
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d(randexponential(1,1000,2),>distribution):
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-010.png}
+\begin{eulercomment}
+Fungsi distribusi dan kuantil.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("normaldis",-4,4): 
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-011.png}
+\begin{eulerprompt}
+>plot2d("qnormal(x,1,1.5)",-4,6);
+>plot2d("qnormal(x,1,1.5)",a=2,b=5,>add,>filled):
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-012.png}
+\begin{eulerprompt}
+>normaldis(5,1,1.5)-normaldis(2,1,1.5) 
+\end{eulerprompt}
+\begin{euleroutput}
+  0.248662156979
+\end{euleroutput}
+\begin{eulerprompt}
+>gauss("qnormal(x,1,1.5)",2,5) 
+\end{eulerprompt}
+\begin{euleroutput}
+  0.248662156979
+\end{euleroutput}
+\begin{eulercomment}
+Peluang X berada antara 2 dan 5 sama dengan F(5) - F(2), dan sama
+dengan luas di bawah kurva kerapatan pada selang itu.\\
+inomial dan hampiran normal. Untuk n = 1000 dan p = 0.5, rata-rata 500
+dan simpangan baku 0.5v1000. Kuantil 95\% kedua distribusi hampir sama:
+\end{eulercomment}
+\begin{eulerprompt}
+>invbindis(0.95,1000,0.5), invnormaldis(0.95,500,0.5*sqrt(1000))  
+\end{eulerprompt}
+\begin{euleroutput}
+  525.516721219
+  526.007419394
+\end{euleroutput}
+\begin{eulercomment}
+Khi-kuadrat. Penamaan fungsi konsisten: chidis (distribusi kumulatif),
+invchidis (kebalikannya), qchidis (kerapatan), dan chicdis (ekor
+atas). Kerapatan untuk derajat bebas 5 sampai 50 digambar sekaligus
+karena Euler memetakan vektor ke fungsi:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("qchidis(x,(5:5:50)')",0,50):
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-013.png}
+\begin{eulerprompt}
+>chidis(1.5,2), integrate("qchidis(x,2)",0,1.5) 
+\end{eulerprompt}
+\begin{euleroutput}
+  0.527633447259
+  0.527633447259
+\end{euleroutput}
+\begin{eulercomment}
+Distribusi diskrit buatan sendiri. Fungsi distribusi wd memberi
+peluang wd[i+1] - wd[i] untuk nilai i. Contoh di bawah hampir seragam
+(dadu yang "curang" sedikit) dan kesalahannya baru terlihat pada
+jumlah simulasi yang sangat banyak:
+\end{eulercomment}
+\begin{eulerprompt}
+>wd = 0|((1:6)+[-0.01,0.01,0,0,0,0])/6
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.165,  0.335,  0.5,  0.666667,  0.833333,  1]
+\end{euleroutput}
+\begin{eulerprompt}
+>function wrongdice (n,m) := find(wd,random(n,m))
+>columnsplot(getmultiplicities(1:6,wrongdice(1,1000000))):
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-014.png}
+\begin{eulercomment}
+Fungsi berikut menguji keseragaman nilai 1..K pada vektor v. Hasil
+diterima jika untuk semua frekuensi relatif\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f_i berlaku |f_i - 1/K| < d/vn.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function checkrandom (v, delta=1)
+\end{eulerprompt}
+\begin{eulerudf}
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>checkrandom(wrongdice(1,1000000))
+>checkrandom(intrandom(1,1000000,6)) 
+\end{eulerprompt}
+\begin{eulercomment}
+Binomial dan hipergeometrik.
+\end{eulercomment}
+\begin{eulerprompt}
+>bindis(410,1000,0.4) 
+\end{eulerprompt}
+\begin{euleroutput}
+  0.751401349654
+\end{euleroutput}
+\begin{eulerprompt}
+>clopperpearson(410,1000) 
+\end{eulerprompt}
+\begin{euleroutput}
+  [0.37932,  0.441212]
+\end{euleroutput}
+\begin{eulerprompt}
+>invbindis(0.75,1000,0.4) 
+\end{eulerprompt}
+\begin{euleroutput}
+  409.932733047
+\end{euleroutput}
+\begin{eulerprompt}
+>2*hypergeomsum(1,5,13,26)   
+\end{eulerprompt}
+\begin{euleroutput}
+  0.321739130435
+\end{euleroutput}
+\begin{eulerprompt}
+>randmultinomial(10,1000,[0.4,0.1,0.5])
+\end{eulerprompt}
+\begin{euleroutput}
+            420           102           478 
+            387           103           510 
+            402            94           504 
+            394           102           504 
+            424            93           483 
+            416            95           489 
+            388           100           512 
+            407           101           492 
+            410            93           497 
+            410           107           483 
+\end{euleroutput}
+\begin{eulercomment}
+Selang Clopper-Pearson berarti: jika p berada di luar selang itu,
+hasil 410 dari 1000 termasuk langka. Contoh kartu bridge: peluang lima
+kartu sisa terbagi lebih buruk daripada 3:2 pada dua tangan 26 kartu
+adalah 0.3217.
+
+\end{eulercomment}
+\eulersubheading{3. Grafik statistik}
+\begin{eulercomment}
+Data kursi parlemen Jerman sejak 1990 dipakai untuk memperagakan
+berbagai grafik. Setiap baris berisi: tahun, total kursi, lalu kursi
+tiap partai.
+\end{eulercomment}
+\begin{eulerprompt}
+>BW := [ ...
+>1990,662,319,239,79,8,17; ...
+>1994,672,294,252,47,49,30; ...
+>1998,669,245,298,43,47,36; ...
+>2002,603,248,251,47,55,2; ...
+>2005,614,226,222,61,51,54; ...
+>2009,622,239,146,93,68,76; ...
+>2009,622,239,146,93,68,76; ...
+>2013,631,311,193,0,63,64];
+>P:=["CDU/CSU","SPD","FDP","Gr","Li"];
+>BT:=BW[,3:7]; BT:=BT/sum(BT); YT:=BW[,1]';
+>writetable(BT*100,wc=6,dc=0,>fixed,labc=P,labr=YT)    
+\end{eulerprompt}
+\begin{euleroutput}
+         CDU/CSU   SPD   FDP    Gr    Li
+    1990      48    36    12     1     3
+    1994      44    38     7     7     4
+    1998      37    45     6     7     5
+    2002      41    42     8     9     0
+    2005      37    36    10     8     9
+    2009      38    23    15    11    12
+    2009      38    23    15    11    12
+    2013      49    31     0    10    10
+\end{euleroutput}
+\begin{eulerprompt}
+>BT1:=(BT.[1;1;0;0;0])'*100 
+\end{eulerprompt}
+\begin{euleroutput}
+  [84.29,  81.25,  81.1659,  82.7529,  72.9642,  61.8971,  61.8971,
+  79.8732]
+\end{euleroutput}
+\begin{eulerprompt}
+>statplot(YT,BT1,"b"): 
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-016.png}
+\begin{eulercomment}
+Perkalian matriks BT.[1;1;0;0;0] menjumlahkan kolom dua partai besar.
+Hasilnya menunjukkan partai kecil menguat sampai 2009 (jumlah dua
+partai besar turun dari 84.29\% menjadi 61.90\%).\\
+\end{eulercomment}
+\eulersubheading{4. Regresi dan korelasi}
+\begin{eulercomment}
+Teori. Garis regresi linear y = a + bx meminimumkan jumlah kuadrat
+selisih antara data dan garis. Koefisien korelasi Pearson r bernilai
+antara -1 dan 1 dan mengukur kekuatan hubungan linear. Korelasi
+peringkat (rankcorrel) mengukur kesamaan urutan
+\end{eulercomment}
+\begin{eulerprompt}
+>x=1:10; y=[2,3,1,5,6,3,7,8,9,8];
+>p=polyfit(x,y,1) 
+\end{eulerprompt}
+\begin{euleroutput}
+  [0.733333,  0.812121]
+\end{euleroutput}
+\begin{eulercomment}
+polyfit mengembalikan koefisien mulai dari suku konstan, sehingga
+garis regresinya y = 0.7333 + 0.8121 x. Regresi berbobot dapat
+menekankan data terakhir:
+\end{eulercomment}
+\begin{eulerprompt}
+>w &= "exp(-(x-10)^2/10)"; pw=polyfit(x,y,1,w=w(x))
+\end{eulerprompt}
+\begin{euleroutput}
+  [4.71566,  0.38319]
+\end{euleroutput}
+\begin{eulerprompt}
+>figure(2,1); ...
+>figure(1); statplot(x,y,"b",xl="Regresi"); ...
+>plot2d("evalpoly(x,p)",>add,color=blue,style="--"); ...
+>plot2d("evalpoly(x,pw)",5,10,>add,color=red,style="--"); ...
+>figure(2); plot2d(w,1,10,>filled,style="/",fillcolor=red,xl=w); ...
+>figure(0):
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-017.png}
+\eulersubheading{5. Simulasi Monte Carlo}
+\begin{eulercomment}
+Tiga dadu. Simulasi 1000 kali pelemparan tiga dadu dan distribusi
+jumlahnya:
+\end{eulercomment}
+\begin{eulerprompt}
+>ds:=sum(intrandom(1000,3,6))'; fs=getmultiplicities(3:18,ds)
+\end{eulerprompt}
+\begin{euleroutput}
+  [3,  15,  32,  44,  58,  101,  113,  136,  130,  128,  82,  68,  43,
+  31,  15,  1]
+\end{euleroutput}
+\begin{eulerprompt}
+>columnsplot(fs,lab=3:18):
+\end{eulerprompt}
+\eulerimg{15}{images/tugas 8-018.png}
+\begin{eulercomment}
+Distribusi teoretisnya dihitung dengan fungsi rekursif yang mencacah
+cara menulis k sebagai jumlah n bilangan dalam rentang 1..m:
+\end{eulercomment}
+\begin{eulerprompt}
+>function map countways (k; n, m) ...
+>cw=countways(3:18,3,6)     
+>plot2d(cw/6^3*1000,>add); 
+\end{eulerprompt}
+\begin{eulercomment}
+Simpangan baku rata-rata sampel. Rata-rata n peubah normal baku
+memiliki simpangan baku\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{1}{\sqrt n}.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>longformat; 1/sqrt(10) 
+>M=normal(10000,10); dev(mean(M)') 
+>plot2d(mean(M)',>distribution):
+>dev(median(M)')  
+\end{eulerprompt}
+\begin{eulercomment}
+Proses Wiener. Jalan acak dengan 1000 langkah dan 1000 proses
+disimulasikan. Rata-rata langkah ke-n mendekati 0, dan simpangan
+bakunya mendekati\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sqrt t 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+(garis merah).
+\end{eulercomment}
+\begin{eulerprompt}
+>n=1000; m=1000; M=cumsum(normal(n,m)/sqrt(m)); t=(1:n)/n; figure(2,1); ...
+>figure(1); plot2d(t,mean(M')'); plot2d(t,0,color=red,>add); ...
+>figure(2); plot2d(t,dev(M')'); plot2d(t,sqrt(t),color=red,>add); ...
+>figure(0):
+\end{eulerprompt}
+\eulersubheading{6. Uji statistik}
+\begin{eulercomment}
+ara membaca hasil. Semua uji di Euler mengembalikan peluang galat
+(p-value) bila hipotesis nol ditolak. Jika nilainya lebih kecil dari
+taraf signifikansi a (biasanya 0.05), hipotesis nol ditolak. Jika
+tidak, hipotesis nol tidak dapat ditolak. Ini bukan bukti bahwa
+hipotesis nol benar.\\
+ji khi-kuadrat kecocokan (dadu seragam). Dari 600 lemparan diperoleh
+frekuensi 90, 103, 114, 101, 103, 89:
+\end{eulercomment}
+\begin{eulerprompt}
+>chitest([90,103,114,101,103,89],dup(100,6)') 
+>chitest([90,103,114,101,103,89],dup(1/6,6)',>p,>montecarlo) 
+\end{eulerprompt}
+\begin{eulercomment}
+Nilai 0.4988 jauh di atas 0.05, sehingga hipotesis dadu seragam tidak
+dapat ditolak. Hasil ini sama dengan perhitungan di luar EMT.
+Pengujian 1000 lemparan dari pembangkit acak EMT juga tidak menolak
+(sekitar 0.47):
+\end{eulercomment}
+\begin{eulerprompt}
+>n=1000; t=random([1,n*6]); chitest(count(t*6,6),dup(n,6)')
+\end{eulerprompt}
+\begin{eulercomment}
+Uji t satu sampel. \\
+ttest(rata-rata, simpangan baku, banyak data, nilai yang diuji):
+\end{eulercomment}
+\begin{eulerprompt}
+>s=200+normal([1,100])*10;
+\end{eulerprompt}
+\begin{euleroutput}
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>ttest(mean(s),dev(s),100,200)
+\end{eulerprompt}
+\begin{eulercomment}
+Khi-kuadrat untuk binomial. \\
+Dua puluh dadu dilempar 100 kali, lalu dihitung banyak angka satu.
+Rata-ratanya harus mendekati 20/6 = 3.33.
+\end{eulercomment}
+\begin{eulerprompt}
+>R=random(100,20); R=sum(R*6<=1)'; mean(R)
+>plot2d(R,distribution=max(R)+1,even=1,style="\(\backslash\)/"):
+>t=count(R,21); n=0:20; b=bin(20,n)*(1/6)^n*(5/6)^(20-n)*100;
+>t1=sum(t[1:2])|t[3:7]|sum(t[8:21]); b1=sum(b[1:2])|b[3:7]|sum(b[8:21]);
+>chitest(t1,b1)   
+\end{eulerprompt}
+\begin{eulercomment}
+Kategori digabung supaya frekuensi harapan tiap kategori tidak terlalu
+kecil.
+\end{eulercomment}
+\begin{eulerudf}
+  
+\end{eulerudf}
+\end{eulernotebook}
+\end{document}

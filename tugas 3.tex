@@ -1,0 +1,767 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{EMT Untuk Aljabar}
+\eulersubheading{Operasi Bentuk-Bentuk Aljabar (Menjabarkan, Menyederhanakan,}
+\begin{eulercomment}
+Memfaktorkan)
+
+Teori singkat: Dalam aljabar, ekspresi polinomial dan rasional dapat
+dijabarkan (expand), difaktorkan (factor), dan disederhanakan (ratsimp
+/ fullratsimp) secara eksak menggunakan Maxima di dalam EMT.\\
+Menyederhanakan bentuk aljabar:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+6x^{-3} y^5 \times -7x^2y^{-9}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&6*x^(-3)*y^5*-7*x^2*y^(-9)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-\frac{42}{x\,y^4}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Menjabarkan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(6x^{-3} y^5)(-7x^2y^{-9})
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&showev('expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9))))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it expand}\left(\left(-\frac{1}{y^9}-7\,x^2\right)\,\left(y^5+  \frac{6}{x^3}\right)\right)=-7\,x^2\,y^5-\frac{1}{y^4}-\frac{6}{x^3  \,y^9}-\frac{42}{x}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Memfaktorkan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y^2 + 12y + 27
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&factor(x^3-3*x^2-4*x+12)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(x-3\right)\,\left(x-2\right)\,\left(x+2\right)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&showev('expand(factor(x^(3)-3*x^(2)-4*x+12)))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it expand}\left(\left(x-3\right)\,\left(x-2\right)\,\left(x+2  \right)\right)=x^3-3\,x^2-4\,x+12
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&ratsimp((x^2-9)/(x-3))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+x+3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil penyederhanaan bentuk pangkat negatif pada contoh pertama
+memberikan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+-\frac{42}{xy^4}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+secara eksak, sedangkan penjabaran perkalian suku menghasilkan
+polinomial/rasional yang terurai penuh.\\
+\end{eulercomment}
+\eulersubheading{Berbagai Operasi dan Fungsi Matematika}
+\begin{eulercomment}
+Teori singkat: EMT menyediakan operator aritmetika (+, -, *, /, \textasciicircum{}, !),
+konstanta (pi, E, \%i), serta fungsi matematika (sin, cos, tan, log,
+ln, log10, sqrt, abs, floor, ceil, round, gamma, beta), dengan aturan
+asosiatif kanan pada pangkat (\textdollar{}a\textasciicircum{}\{b\textasciicircum{}c\} = a\textasciicircum{}\{(b\textasciicircum{}c)\}\textdollar{}) dan sudut dalam
+radian (kecuali diberi simbol derajat ° atau deg()).
+\end{eulercomment}
+\begin{eulerprompt}
+>E^2*(1/(3+4*log(0.6))+1/7), fraction %
+\end{eulerprompt}
+\begin{euleroutput}
+  8.77908249441
+  649696/74005
+\end{euleroutput}
+\begin{eulerprompt}
+>2^3^4, (2^3)^4, 2^(3^4)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.41785163923e+24
+  4096
+  2.41785163923e+24
+\end{euleroutput}
+\begin{eulerprompt}
+>sin(30°)+cos(pi/3), ln(E^3), log10(1000)
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+  3
+  3
+\end{euleroutput}
+\begin{eulerprompt}
+>$&44!/(34!*10!)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+2481256778
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Perhitungan numerik menghasilkan nilai floating point standar IEEE
+(~16 digit internal, ditampilkan ~12 digit bawaan), sedangkan \textdollar{}\&
+memungkinkan perhitungan faktorial/kombinatorial bilangan bulat besar
+secara eksak dan tampilan LaTeX.   \\
+Memplot fungsi eksponen/logaritma membantu membandingkan laju
+pertumbuhan dan domain fungsi:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(["exp(x)","log(x)"],0.1,3,color=[blue,red],title="Perbandingan exp(x) dan log(x)"):
+\end{eulerprompt}
+\eulerimg{27}{images/tugas 3-011.png}
+\begin{eulercomment}
+Grafik memperlihatkan bahwa\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\ln(x)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+tumbuh lambat pada domain\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x > 0,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+sedangkan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+e^x
+\]
+\end{eulerformula}
+\begin{eulercomment}
+meningkat cepat dan keduanya saling simetris terhadap garis\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y = x.
+\]
+\end{eulerformula}
+\eulersubheading{Bilangan Kompleks}
+\begin{eulercomment}
+Teori singkat: Bilangan kompleks berbentuk\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+z = a + bi
+\]
+\end{eulerformula}
+\begin{eulercomment}
+diwakili dengan I besar (ditampilkan sebagai i), dilengkapi fungsi
+re(z), im(z), conj(z), abs(z), arg(z), complex(x), dan deg(...).
+Karena EMT memperlakukan sqrt(-1) pada mode riil murni sebagai galat,
+gunakan complex(-1) atau 1i untuk operasi kompleks
+\end{eulercomment}
+\begin{eulerprompt}
+>z := 3 + 4*I; re(z), im(z), conj(z), abs(z), deg(arg(z))
+\end{eulerprompt}
+\begin{euleroutput}
+  3
+  4
+  3-4i
+  5
+  53.1301023542
+\end{euleroutput}
+\begin{eulerprompt}
+>sqrt(complex(-1)), (1+I)^4
+\end{eulerprompt}
+\begin{euleroutput}
+  0+1i
+  -4+0i 
+\end{euleroutput}
+\begin{eulerprompt}
+>&$rectform((2+3*%i)/(1-%i))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 5 I   1
+                                 --- - -
+                                  2    2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Untuk\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+z = 3 + 4i,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+bagian riilnya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+bagian imajinernya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+4,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+konjugatnya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+3 - 4i,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+modulusnya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\vert{}z\vert{} = 5,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan sudut fasanya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\approx 53,13^\circ.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pada bidang kompleks (diagram Argand),\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+z
+\]
+\end{eulerformula}
+\begin{eulercomment}
+berada di kuadran I berjarak\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+satuan dari titik asal; memplot lintasan pangkat kompleks\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(0.9\cdot e^{0.3i})^k
+\]
+\end{eulerformula}
+\begin{eulercomment}
+memperlihatkan pola spiral menuju titik asal:
+\end{eulercomment}
+\begin{eulerprompt}
+>k=0:25; z=(0.9*exp(0.3*I))^k; plot2d(re(z),im(z),title="Lintasan spiral bilangan kompleks"):
+\end{eulerprompt}
+\eulerimg{27}{images/tugas 3-026.png}
+\begin{eulercomment}
+Spiral mengecil karena modulusnya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(0,9 < 1)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+menyusut setiap langkah sementara argumennya bertambah secara teratur.\\
+\end{eulercomment}
+\eulersubheading{Fungsi-Fungsi Buatan Sendiri}
+\begin{eulercomment}
+Teori singkat: Fungsi di EMT didefinisikan dengan function: gunakan :=
+untuk fungsi numerik, \&= untuk fungsi simbolik (berlaku di EMT dan
+Maxima), \&:= untuk fungsi simbolik murni, serta tambahkan kata kunci
+map agar fungsi skalar dapat dipetakan ke vektor/matriks.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x, a=2) := a*x^2 - 3*x + 1; f(3), f(3, a=4)
+>function g(x) &= x^3 - 3*x; &$diff(g(x),x), &$integrate(g(x),x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                                 3 x  - 3
+  
+  
+                                 4      2
+                                x    3 x
+                                -- - ----
+                                4     2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function map luasling(r) := pi*r^2; luasling(1:5)
+\end{eulerprompt}
+\begin{eulercomment}
+Parameter bawaan (a=2) dapat ditimpa saat pemanggilan, sementara kata
+kunci map memungkinkan evaluasi fungsi untuk seluruh elemen vektor 1:5
+sekaligus.   \\
+Fungsi simbolik g(x) dapat langsung divisualisasikan beserta titik
+ekstremnya:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("[x^3 - 3x]",-2.5, 2.5,color=red,title= "Kurva fungsi simbolik g(x) = x^3 - 3x"):
+\end{eulerprompt}
+\eulerimg{27}{images/tugas 3-028.png}
+\begin{eulercomment}
+Kurva memiliki titik balik lokal di\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x = -1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+(maksimum) dan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x = 1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+(minimum) yang bertepatan dengan akar turunan pertamanya\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+3x^2 - 3 = 0.
+\]
+\end{eulerformula}
+\eulersubheading{Persamaan dan Sistem Persamaan}
+\begin{eulercomment}
+Teori singkat: Persamaan tunggal atau sistem persamaan dapat
+diselesaikan secara simbolik menggunakan solve(...) pada Maxima, atau
+secara numerik di EMT menggunakan solve(...) (metode secant dengan
+nilai awal) maupun broyden(...) untuk sistem nonlinear.
+\end{eulercomment}
+\begin{eulerprompt}
+>&$solve(x^2 + x = 4, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       - sqrt(17) - 1      sqrt(17) - 1
+                  [x = --------------, x = ------------]
+                             2                  2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>solve("x^2+x", 1, y=4)
+\end{eulerprompt}
+\begin{euleroutput}
+  1.56155281281
+\end{euleroutput}
+\begin{eulerprompt}
+>&$solve([x+y=3, x^2+y^2=5], [x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                     [[x = 2, y = 1], [x = 1, y = 2]]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&$solve([x+y=2, x^3+2*y+x=4], [x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+            [[x = - 1, y = 3], [x = 1, y = 1], [x = 0, y = 2]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Untuk sistem linear-kuadrat \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\{x + y = 3,\; x^2 + y^2 = 5\}, 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+solusi simboliknya adalah pasangan titik potong \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(1,2) 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(2,1).   
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Memplot kedua kurva dalam satu bidang membantu memvisualisasikan titik
+potong penyelesaian sistem:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(["3-x","sqrt(max(0,5-x^2))","-sqrt(max(0,5-x^2))"],-3,3,color=[blue,red,red],title="Titik potong garis dan lingkaran"):
+\end{eulerprompt}
+\eulerimg{27}{images/tugas 3-035.png}
+\begin{eulercomment}
+Garis\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y = 3 - x
+\]
+\end{eulerformula}
+\begin{eulercomment}
+memotong lingkaran\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2 + y^2 = 5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+tepat pada dua titik di kuadran I, yaitu\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(1,2)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(2,1).
+\]
+\end{eulerformula}
+\eulersubheading{Pertidaksamaan dan Sistem Pertidaksamaan}
+\begin{eulercomment}
+Teori singkat: Penyelesaian pertidaksamaan dan sistem pertidaksamaan
+secara eksak dilakukan melalui Maxima dengan memuat paket fourier\_elim
+(\&load(fourier\_elim)) lalu memanggil fourier\_elim([...], [variabel]).
+\end{eulercomment}
+\begin{eulerprompt}
+>&load(fourier_elim)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+         C:/Program Files/Euler x64/maxima/share/maxima/5.35.1/share/fo\(\backslash\)
+  urier_elim/fourier_elim.lisp
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&$fourier_elim([x^2 - 1 > 0], [x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                           [1 < x] or [x < - 1]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&$fourier_elim([x^2 - 1 < 0], [x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [- 1 < x, x < 1]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&$fourier_elim([y - x < 5, x + y < 7, y > 0], [x, y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                   [y - 5 < x, x < 7 - y, 0 < y, y < 6]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Untuk \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2 - 1 > 0, 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+himpunan penyelesaiannya adalah \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+[1 < x] \lor [x < -1], 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+sedangkan untuk \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2 - 1 < 0 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+adalah \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+[-1 < x,\; x < 1].   
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pada sistem pertidaksamaan dua variabel, daerah penyelesaian merupakan
+irisan setengah-bidang yang dapat diilustrasikan dengan batas-batas
+garisnya:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(["x+5","7-x","0"],-2,8,color=[blue,red,green],title="Batas-batas sistem pertidaksamaan linear"):
+\end{eulerprompt}
+\eulerimg{27}{images/tugas 3-044.png}
+\begin{eulercomment}
+Daerah fisibel berada pada irisan wilayah di bawah\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y = x + 5,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+di bawah\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y = 7 - x,
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan di atas sumbu-(x)\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(y > 0).
+\]
+\end{eulerformula}
+\eulersubheading{Manipulasi dan Perhitungan Menggunakan Matriks dan Vektor}
+\begin{eulercomment}
+Teori singkat: Vektor dan matriks ditulis dengan [...] (koma
+memisahkan elemen sebaris, titik koma memisahkan baris). Operator *
+dan \textasciicircum{} bekerja elemen demi elemen, sedangkan . menyatakan perkalian
+matriks/produk titik, \textbackslash{} menyelesaikan sistem linear \textdollar{}Ax = b\textdollar{}, inv(A)
+mencari invers, det(A) menghitung determinan, dan eigenvalues(...)
+mencari nilai eigen.
+\end{eulercomment}
+\begin{eulerprompt}
+>A := [1,2; 3,4]; b := [5; 6]; A\(\backslash\)b
+\end{eulerprompt}
+\begin{euleroutput}
+             -4 
+            4.5 
+\end{euleroutput}
+\begin{eulerprompt}
+>det(A), inv(A), A.inv(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  -2
+             -2             1 
+            1.5          -0.5 
+              1             0 
+              0             1 
+\end{euleroutput}
+\begin{eulerprompt}
+>v := [1,2,3]; v.v', v*v'
+\end{eulerprompt}
+\begin{euleroutput}
+  14
+              1             2             3 
+              2             4             6 
+              3             6             9 
+\end{euleroutput}
+\begin{eulerprompt}
+>$eigenvalues([a,1; 1,a])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ a-1 , a+1 \right]  , \left[ 1 , 1 \right]  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penyelesaian sistem linear\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\begin{pmatrix}1 & 2\\ 3 & 4\end{pmatrix}\begin{pmatrix}x\\ y\end{pmatrix} = \begin{pmatrix}5\\ 6\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+menghasilkan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x = -4
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y = 4,5.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Perhatikan perbedaan v.v' (hasil kali titik skalar = 14) dan v*v'
+(matriks perkalian luar\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+3 \times 3.
+\]
+\end{eulerformula}
+\eulersubheading{Aplikasi Aljabar dalam Kehidupan Sehari-Hari, Matematika, dan}
+\begin{eulercomment}
+Bidang Lain\\
+Teori singkat: Model aljabar banyak dipakai untuk bunga majemuk,
+angsuran/pinjaman, laju pertumbuhan, dan optimisasi. Dengan modal awal
+\textdollar{}K\textdollar{}, faktor pertumbuhan \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+q = 1 + i, 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan cicilan/penarikan periodik \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+R, 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+saldo setelah \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+n 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+periode memenuhi iterasi \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+K_{n+1} = q K_n + R 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan rumus tertutup:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+K_n = q^n K + \frac{q^n - 1}{q - 1} R \quad (q \neq 1)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>K := 5000; q := 1 + 3%; K*q^(0:10)
+\end{eulerprompt}
+\begin{euleroutput}
+  [5000,  5150,  5304.5,  5463.64,  5627.54,  5796.37,  5970.26,
+  6149.37,  6333.85,  6523.87,  6719.58]
+\end{euleroutput}
+\begin{eulerprompt}
+>function onepay(x) := x*(1.03) - 200;
+>\{val, thn\} := iterate("onepay", 5000, till="x<0"); val, thn
+\end{eulerprompt}
+\begin{euleroutput}
+  -19.8250473465
+  47
+\end{euleroutput}
+\begin{eulerprompt}
+>&$solve(K*q^n + ((q^n-1)/(q-1))*R = Kn, R)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                           n    n + 1
+                         (q  - q     ) K + Kn q - Kn
+                    [R = ---------------------------]
+                                    n
+                                   q  - 1
+  
+\end{euleroutput}
+\begin{eulercomment}
+Tanpa penarikan, modal\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+5.000
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan bunga\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+/tahun tumbuh menjadi\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+6.719,58
+\]
+\end{eulerformula}
+\begin{eulercomment}
+pada tahun ke-10.   Jika ditarik\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+200
+\]
+\end{eulerformula}
+\begin{eulercomment}
+/tahun, saldo berubah menjadi negatif pada iterasi ke-47 (sisa sekitar
+-19,83), sehingga dana bertahan penuh selama 46 tahun.   Memplot
+trayektori saldo memperjelas titik perpotongan dengan garis nol:
+\end{eulercomment}
+\begin{eulerprompt}
+>t=0:50; plot2d(t,5000*1.03^t - 200*(1.03^t-1)/0.03,title="Perkembangan saldo dengan penarikan tahunan"):
+\end{eulerprompt}
+\eulerimg{27}{images/tugas 3-062.png}
+\begin{eulercomment}
+Grafik menunjukkan fase kenaikan awal sebelum penarikan tahunan
+melampaui bunga yang dihasilkan dan menekan saldo hingga menembus
+sumbu waktu.
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}

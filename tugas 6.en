@@ -1,0 +1,596 @@
+﻿% * EMT untuk Kalkulus
+% ** 1. Fungsi
+%% Teori: Fungsi
+%% latex: f: A \rightarrow B
+% %image% tugas 6-001.png
+% // latex: f: A \rightarrow B
+%% memasangkan setiap x di A dengan tepat satu f(x) di B. Jenis fungsi
+% yang dibahas: aljabar, trigonometri, eksponensial, logaritma, dan
+% komposisi
+%% latex: (f \circ g)(x) = f(g(x)).
+% %image% tugas 6-002.png
+% // latex: (f \circ g)(x) = f(g(x)).
+%% Tiga cara mendefinisikan fungsi di EMT:
+%% := untuk fungsi numerik.
+%% &= untuk fungsi simbolik yang tetap bisa dihitung numerik.
+%% &&= untuk fungsi simbolik murni.
+% 
+% ** Latihan: lima fungsi berbeda jenis
+>function f1(x) := x^3-3*x+2
+>function f2(x) := sin(x)+cos(2*x)
+>function f3(x) := exp(-x^2)
+>function f4(x) := log(x^2+1)
+>function f5(x) := (x^2-1)/(x+2) 
+>f1(2), f2(pi/2), f3(0), f4(1), f5(1)
+4
+0
+1
+0.69314718056
+0
+>f1(-2:2)  
+[0,  4,  2,  0,  4]
+>aspect(1.5); plot2d("f1(x)",-3,3):
+ %image% tugas 6-003.png
+>plot2d("f2(x)",-2*pi,2*pi):
+ %image% tugas 6-004.png
+% Hasil:
+%% latex: f1(2) = 4, f2(p/2) = 1 - 1 = 0, f3(0) = 1, f4(1) = log 2 \approx 0.693, f5(1) = 0.
+% %image% tugas 6-005.png
+% // latex: f1(2) = 4, f2(p/2) = 1 - 1 = 0, f3(0) = 1, f4(1) = log 2 \approx 0.693, f5(1) = 0.
+%% Untuk f5, grafik memiliki asimtot tegak di
+%% latex: x = -2.
+% %image% tugas 6-006.png
+% // latex: x = -2.
+% 
+% ** Komposisi.
+>function f(x) &= x^2+1; function g(x) &= sqrt(x);
+>function h(x) &= f(g(x)); $'h(x)=h(x)
+ %image% tugas 6-007.png
+% // latex: h\left(x\right)=x+1
+>function k(x) &= g(f(x)); $'k(x)=k(x)
+ %image% tugas 6-008.png
+% // latex: k\left(x\right)=\sqrt{x^2+1}
+% latex: h(x) = x + 1
+% %image% tugas 6-009.png
+% // latex: h(x) = x + 1
+%% (untuk x = 0), sedangkan
+%% latex: k(x) = \sqrt{(x^2+1)}.
+% %image% tugas 6-010.png
+% // latex: k(x) = \sqrt{(x^2+1)}.
+%% Jadi
+%% latex: f \circ g \neq g \circ f,
+% %image% tugas 6-011.png
+% // latex: f \circ g \neq g \circ f,
+%% komposisi tidak komutatif.
+% 
+% ** Fungsi dua variabel.
+>function F(x,y) := x^2-y^2    
+>function G(x,y) := sin(x)*cos(y)
+>F(1,2), G(pi/2,0)
+-3
+1
+>plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi):
+ %image% tugas 6-012.png
+>plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi):
+ %image% tugas 6-013.png
+% Hasil:
+%% latex: F(1,2) = -3
+% %image% tugas 6-014.png
+% // latex: F(1,2) = -3
+%% dan
+%% latex: G(p/2, 0) = 1.
+% %image% tugas 6-015.png
+% // latex: G(p/2, 0) = 1.
+% 
+% * 2. Limit Fungsi
+% Teori.
+%% latex: lim_{x \rightarrow a} f(x) = L 
+% %image% tugas 6-016.png
+% // latex: lim_{x \rightarrow a} f(x) = L 
+%% berarti f(x) mendekati L bila x mendekati a. Limit ada jika limit kiri
+% dan limit kanan sama. Di EMT: limit(ekspresi, x, a), dengan opsi plus
+% (kanan) atau minus (kiri), dan inf/minf untuk tak hingga.
+% 
+% * Latihan: limit, nilai di tak hingga, dan grafik
+>$showev('limit((x^2-4)/(x-2),x,2))  
+ %image% tugas 6-017.png
+% // latex: \lim_{x\rightarrow 2}{\frac{x^2-4}{x-2}}=4
+>$showev('limit((1-cos(x))/x^2,x,0)) 
+ %image% tugas 6-018.png
+% // latex: \lim_{x\rightarrow 0}{\frac{1-\cos x}{x^2}}=\frac{1}{2}
+>$showev('limit(sin(3*x)/x,x,0))           
+ %image% tugas 6-019.png
+% // latex: \lim_{x\rightarrow 0}{\frac{\sin \left(3\,x\right)}{x}}=3
+>$showev('limit((1+2/x)^x,x,inf))
+ %image% tugas 6-020.png
+% // latex: \lim_{x\rightarrow \infty }{\left(\frac{2}{x}+1\right)^{x}}=e^2
+>$showev('limit((3*x^2+1)/(x^2-5),x,inf))
+ %image% tugas 6-021.png
+% // latex: \lim_{x\rightarrow \infty }{\frac{3\,x^2+1}{x^2-5}}=3
+>$showev('limit(1/x,x,0,plus))  
+ %image% tugas 6-022.png
+% // latex: \lim_{x\downarrow 0}{\frac{1}{x}}=\infty 
+>$showev('limit(1/x,x,0,minus)) 
+ %image% tugas 6-023.png
+% // latex: \lim_{x\uparrow 0}{\frac{1}{x}}= -\infty 
+>plot2d("(x^2-4)/(x-2)",0,4); plot2d(2,4,>points,style="ow",>add):
+ %image% tugas 6-024.png
+>plot2d("(1-cos(x))/x^2",-pi,pi); plot2d(0,1/2,>points,style="ow",>add):
+ %image% tugas 6-025.png
+% Penjelasan: Limit pertama berbentuk 0/0. Setelah pemfaktoran,
+% (x-2)(x+2)/(x-2) = x+2 sehingga limitnya 4. Grafiknya berupa garis y =
+% x+2 dengan satu lubang di (2, 4), yang ditandai lingkaran. Pada limit
+% 1/x, limit kiri dan kanan berbeda
+%% latex: (+\infty dan -\infty),
+% %image% tugas 6-026.png
+% // latex: (+\infty dan -\infty),
+%% sehingga limit dua sisi di x = 0 tidak ada.
+%% ** 3. Turunan Fungsi
+%% Teori:
+%% latex: f'(x) = lim_{h \rightarrow 0} (f(x+h) - f(x))/h.
+% %image% tugas 6-027.png
+% // latex: f'(x) = lim_{h \rightarrow 0} (f(x+h) - f(x))/h.
+%% Berikut penjelasan tiga hasil limit.
+%% a) Turunan
+%% latex: x^n.
+% %image% tugas 6-028.png
+% // latex: x^n.
+%% Dengan teorema binomial,
+%% latex: (x+h)^n = x^n + n x^{n-1} h + C(n,2) x^{n-2} h^2 + \dots + h^n
+% %image% tugas 6-029.png
+% // latex: (x+h)^n = x^n + n x^{n-1} h + C(n,2) x^{n-2} h^2 + \dots + h^n
+%% Maka
+%% latex: \frac{(x+h)^n - x^n}{h} = n x^{n-1} + C(n,2) x^{n-2} h + \dots + h^{n-1}
+% %image% tugas 6-030.png
+% // latex: \frac{(x+h)^n - x^n}{h} = n x^{n-1} + C(n,2) x^{n-2} h + \dots + h^{n-1}
+%% . Saat 
+%% latex: h \rightarrow 0, 
+% %image% tugas 6-031.png
+% // latex: h \rightarrow 0, 
+%% semua suku yang memuat h hilang, sehingga hasilnya n x^{n-1}
+%% b) Turunan
+%% latex: sin x.
+% %image% tugas 6-032.png
+% // latex: sin x.
+%% latex: sin(x+h) = sin x cos h + cos x sin h.
+% %image% tugas 6-033.png
+% // latex: sin(x+h) = sin x cos h + cos x sin h.
+%% Maka
+%% latex: (sin(x+h) - sin x)/h = sin x  (cos h - 1)/h + cos x  (sin h)/h.
+% %image% tugas 6-034.png
+% // latex: (sin(x+h) - sin x)/h = sin x  (cos h - 1)/h + cos x  (sin h)/h.
+%% Karena
+%% latex: lim (sin h)/h = 1
+% %image% tugas 6-035.png
+% // latex: lim (sin h)/h = 1
+%% dan
+%% latex: lim (cos h - 1)/h = 0,
+% %image% tugas 6-036.png
+% // latex: lim (cos h - 1)/h = 0,
+%% hasilnya
+%% latex: cos x.
+% %image% tugas 6-037.png
+% // latex: cos x.
+%% c) Turunan
+%% latex: log x.
+% %image% tugas 6-038.png
+% // latex: log x.
+%% latex: (log(x+h) - log x)/h = (1/h) log(1 + h/x) = (1/x)  log((1+h/x)^(x/h)).
+% %image% tugas 6-039.png
+% // latex: (log(x+h) - log x)/h = (1/h) log(1 + h/x) = (1/x)  log((1+h/x)^(x/h)).
+%% Saat
+%% latex: h \rightarrow 0, (1+h/x)^(x/h) \rightarrow e
+% %image% tugas 6-040.png
+% // latex: h \rightarrow 0, (1+h/x)^(x/h) \rightarrow e
+%% (dari limit
+%% latex: (1+1/u)^u = e),
+% %image% tugas 6-041.png
+% // latex: (1+1/u)^u = e),
+%% sehingga hasilnya
+%% latex: (1/x) log e = 1/x.
+% %image% tugas 6-042.png
+% // latex: (1/x) log e = 1/x.
+%% Latihan: lima fungsi, turunan lewat limit, dan grafik
+>$showev('limit(((x+h)^3-x^3)/h,h,0))    
+ %image% tugas 6-043.png
+% // latex: \lim_{h\rightarrow 0}{\frac{\left(x+h\right)^3-x^3}{h}}=3\,x^2
+>$showev('limit((cos(x+h)-cos(x))/h,h,0))  
+ %image% tugas 6-044.png
+% // latex: \lim_{h\rightarrow 0}{\frac{\cos \left(x+h\right)-\cos x}{h}}=-  \sin x
+>$showev('limit((sqrt(x+h)-sqrt(x))/h,h,0))       
+ %image% tugas 6-045.png
+% // latex: \lim_{h\rightarrow 0}{\frac{\sqrt{x+h}-\sqrt{x}}{h}}=\frac{1}{2\,  \sqrt{x}}
+>$showev('limit((1/(x+h)^2-1/x^2)/h,h,0)) 
+ %image% tugas 6-046.png
+% // latex: \lim_{h\rightarrow 0}{\frac{\frac{1}{\left(x+h\right)^2}-\frac{1}{x  ^2}}{h}}=-\frac{2}{x^3}
+>function f(x) &= x*exp(x); function df(x) &= diff(f(x),x); $'df(x)=df(x)
+ %image% tugas 6-047.png
+% // latex: {\it df}\left(x\right)=x\,e^{x}+e^{x}
+>plot2d(["f(x)","df(x)"],-3,1,color=[blue,red]):
+ %image% tugas 6-048.png
+% Untuk
+%% latex: f(x) = x e^x, f'(x) = (x+1) e^x.
+% %image% tugas 6-049.png
+% // latex: f(x) = x e^x, f'(x) = (x+1) e^x.
+%% Titik
+%% latex: f'(x) = 0 
+% %image% tugas 6-050.png
+% // latex: f'(x) = 0 
+%% di 
+%% late: x = -1
+%% adalah titik minimum f, yang terlihat pada grafik: kurva merah
+% memotong sumbu x tepat di titik terendah kurva biru.
+%% erbedaan diff dan diffc. Pada notebook, diff(f,3) dan diffc(f,3)
+% memberi hasil 1198.329 dan 1198.729. Keduanya numerik. diffc memakai
+% selisih terpusat
+%% latex: (f(x+h) - f(x-h))/(2h),
+% %image% tugas 6-051.png
+% // latex: (f(x+h) - f(x-h))/(2h),
+%% yang galatnya lebih kecil, sedangkan diff memakai selisih satu sisi.
+% Nilai eksak 1198.7286 lebih dekat ke diffc.
+% 
+% Aplikasi: titik ekstrem. Selesaikan
+%% latex: f'(x) = 0
+% %image% tugas 6-052.png
+% // latex: f'(x) = 0
+%% dengan solve.
+>function f(x) &= x^3-3*x; function df(x) &= diff(f(x),x);
+>solve("df(x)",1,2,0) 
+1
+% ** 4. Integral Tak Tentu
+% 
+% eori. F adalah antiturunan f bila
+%% latex: F' = f,
+% %image% tugas 6-053.png
+% // latex: F' = f,
+%% dan
+%% latex: \int f dx = F(x) + C.
+% %image% tugas 6-054.png
+% // latex: \int f dx = F(x) + C.
+%% Rumus dasar:
+%% latex: \int x^n dx = x^{n+1}/(n+1) + C (n \neq -1), \int 1/x dx = log|x| + C, \int e^x dx = e^x + C, \int sin x dx = -cos x + C.
+% %image% tugas 6-055.png
+% // latex: \int x^n dx = x^{n+1}/(n+1) + C (n \neq -1), \int 1/x dx = log|x| + C, \int e^x dx = e^x + C, \int sin x dx = -cos x + C.
+% 
+% ** Latihan: lima fungsi dan fungsi tanpa antiturunan elementer
+>$showev('integrate(3*x^2+2*x,x))
+ %image% tugas 6-056.png
+% // latex: \int {3\,x^2+2\,x}{\;dx}=x^3+x^2
+>$showev('integrate(cos(2*x),x)) 
+ %image% tugas 6-057.png
+% // latex: \int {\cos \left(2\,x\right)}{\;dx}=\frac{\sin \left(2\,x\right)}{2  }
+>$showev('integrate(x*exp(x),x)) 
+ %image% tugas 6-058.png
+% // latex: \int {x\,e^{x}}{\;dx}=\left(x-1\right)\,e^{x}
+>$showev('integrate(1/(x^2+4),x))  
+ %image% tugas 6-059.png
+% // latex: \int {\frac{1}{x^2+4}}{\;dx}=\frac{\arctan \left(\frac{x}{2}\right)  }{2}
+>$showev('integrate(log(x),x))    
+ %image% tugas 6-060.png
+% // latex: \int {\log x}{\;dx}=x\,\log x-x
+>$showev('integrate(exp(-x^2),x))  
+ %image% tugas 6-061.png
+% // latex: \int {e^ {- x^2 }}{\;dx}=\frac{\sqrt{\pi}\,\mathrm{erf}\left(x  \right)}{2}
+>$showev('integrate(sin(x)/x,x)) 
+ %image% tugas 6-062.png
+% // latex: \int {\frac{\sin x}{x}}{\;dx}=\frac{i\,{\it gamma\_\_incomplete}  \left(0 , -i\,x\right)-i\,{\it gamma\_\_incomplete}\left(0 , i\,x  \right)}{2}
+% Tiga fungsi tanpa antiturunan elementer:
+%% latex: e^(-x^2), sin(x)/x, dan x^x.
+% %image% tugas 6-063.png
+% // latex: e^(-x^2), sin(x)/x, dan x^x.
+%% Untuk fungsi pertama, Maxima memakai fungsi galat erf. Untuk dua
+% lainnya, integral tentunya hanya dapat dihampiri secara numerik (lihat
+% bagian 5).
+% 
+% Grafik antiturunan: untuk
+%% latex: f(x) = cos(2x),
+% %image% tugas 6-064.png
+% // latex: f(x) = cos(2x),
+%% gambarkan f dan F bersama-sama.
+>plot2d(["cos(2*x)","sin(2*x)/2"],-pi,pi,color=[blue,red]):
+ %image% tugas 6-065.png
+% ** 5. Integral Tentu dan Aplikasinya
+%% Teori. Teorema Dasar Kalkulus: 
+%% latex: \int_{a}^{b} f(x) dx = F(b) - F(a).
+% %image% tugas 6-066.png
+% // latex: \int_{a}^{b} f(x) dx = F(b) - F(a).
+%% Secara geometri, integral tentu adalah luas bertanda di bawah kurva.
+% Jumlah Riemann dengan lebar subinterval
+%% latex: \Delta x 
+% %image% tugas 6-067.png
+% // latex: \Delta x 
+%% mendekati integral saat 
+%% latex: \Delta x \rightarrow 0.
+% %image% tugas 6-068.png
+% // latex: \Delta x \rightarrow 0.
+%% ** Latihan: integral tentu eksak dan numerik
+>$showev('integrate(x^2*exp(x),x,0,1)) 
+ %image% tugas 6-069.png
+% // latex: \int_{0}^{1}{x^2\,e^{x}\;dx}=e-2
+>$showev('integrate(1/(1+x^2),x,0,1))
+ %image% tugas 6-070.png
+% // latex: \int_{0}^{1}{\frac{1}{x^2+1}\;dx}=\frac{\pi}{4}
+>integrate("exp(-x^2)",0,1)
+0.746824132812
+>integrate("sin(x)/x",0,pi) 
+1.85193705198
+>integrate("x^x",0,1)
+0.783430510712
+% Integral yang tidak punya antiturunan elementer dihitung dengan
+% kuadratur numerik. Hasil jumlah Riemann pada notebook (0.78349 untuk
+%% latex: x^x
+% %image% tugas 6-071.png
+% // latex: x^x
+%% dengan
+%% latex: \Delta x = 0.01)
+% %image% tugas 6-072.png
+% // latex: \Delta x = 0.01)
+%% cukup dekat dengan nilai kuadratur 0.783431. Memperkecil
+%% latex: \Delta x
+% %image% tugas 6-073.png
+% // latex: \Delta x
+%% menurunkan selisihnya.
+%% uas daerah antara dua kurva. Kurva
+%% latex: y = x^2
+% %image% tugas 6-074.png
+% // latex: y = x^2
+%% dan
+%% latex: y = x + 2
+% %image% tugas 6-075.png
+% // latex: y = x + 2
+%% berpotongan di 
+%% latex: x = -1 
+% %image% tugas 6-076.png
+% // latex: x = -1 
+%% dan 
+%% latex: x = 2.
+% %image% tugas 6-077.png
+% // latex: x = 2.
+>plot2d("x^2",-2,3); plot2d("x+2",>add);
+>$showev('integrate((x+2)-x^2,x,-1,2)) 
+ %image% tugas 6-078.png
+% // latex: \int_{-1}^{2}{-x^2+x+2\;dx}=\frac{9}{2}
+>integrate("(x+2)-x^2",-1,2)
+4.5
+% Penyelesaian:
+%% latex: x^2 = x + 2
+% %image% tugas 6-079.png
+% // latex: x^2 = x + 2
+%% memberi
+%% latex: x^2 - x - 2 = 0,
+% %image% tugas 6-080.png
+% // latex: x^2 - x - 2 = 0,
+%% yaitu
+%% latex: (x-2)(x+1) = 0.
+% %image% tugas 6-081.png
+% // latex: (x-2)(x+1) = 0.
+%% Di antara kedua titik, garis berada di atas parabola, sehingga luas =
+%% latex: \int_{-1}^{2}(x + 2 - x^2) dx = 9/2.
+% %image% tugas 6-082.png
+% // latex: \int_{-1}^{2}(x + 2 - x^2) dx = 9/2.
+%% Untuk mengarsir daerah, gunakan pola plot2d(x|xi, ..., >filled, ...)
+% seperti pada notebook.
+% 
+% Volume benda putar.
+%% latex: V = \int_{a}^{b}\pi f(x)^2 dx.
+% %image% tugas 6-083.png
+% // latex: V = \int_{a}^{b}\pi f(x)^2 dx.
+%% Untuk
+%% latex: f(x) = \sqrt x, 0 \le x \le 4:
+% %image% tugas 6-084.png
+% // latex: f(x) = \sqrt x, 0 \le x \le 4:
+>$showev('integrate(%pi*(sqrt(x))^2,x,0,4)) 
+ %image% tugas 6-085.png
+% // latex: \pi\,\int_{0}^{4}{x\;dx}=8\,\pi
+>plot2d("sqrt(x)",0,4); plot2d("-sqrt(x)",>add):
+ %image% tugas 6-086.png
+% Hasilnya
+%% latex: V = \pi \int_{0}^{4} x dx = 8\pi\approx 25.13.
+% %image% tugas 6-087.png
+% // latex: V = \pi \int_{0}^{4} x dx = 8\pi\approx 25.13.
+%% Untuk menggambar bendanya, gunakan plot3d dengan permukaan parametrik,
+% misalnya
+%% latex: x = t, y = \sqrt t cos \theta, z = \sqrt t sin \theta.
+% %image% tugas 6-088.png
+% // latex: x = t, y = \sqrt t cos \theta, z = \sqrt t sin \theta.
+% 
+% Panjang kurva.
+%% latex: S = \int_{a}^{b} \sqrt(1 + f'(x)^2) dx.
+% %image% tugas 6-089.png
+% // latex: S = \int_{a}^{b} \sqrt(1 + f'(x)^2) dx.
+%% Untuk
+%% latex: y = x^(3/2), 0 = x = 4:
+% %image% tugas 6-090.png
+% // latex: y = x^(3/2), 0 = x = 4:
+>$showev('integrate(sqrt(1+diff(x^(3/2),x)^2),x,0,4))
+ %image% tugas 6-091.png
+% // latex: \int_{0}^{4}{\sqrt{\frac{9\,x}{4}+1}\;dx}=\frac{8\,10^{\frac{3}{2}}  }{27}-\frac{8}{27}
+>integrate("sqrt(1+9*x/4)",0,4)
+9.07341528939
+% Hasil eksaknya
+%% latex: (8/27)(10^(3/2) - 1) \approx 9.0734.
+% %image% tugas 6-092.png
+% // latex: (8/27)(10^(3/2) - 1) \approx 9.0734.
+% 
+% Kurvatur. Untuk
+%% latex: y = f(x), K = f"/(1+f^{12})^(3/2).
+% %image% tugas 6-093.png
+% // latex: y = f(x), K = f"/(1+f^{12})^(3/2).
+%% Untuk
+%% latex: y = x^3
+% %image% tugas 6-094.png
+% // latex: y = x^3
+%% di x = 1: f' = 3, f" = 6, sehingga
+%% latex: K= 6/10^(3/2) \approx 0.1897.
+% %image% tugas 6-095.png
+% // latex: K= 6/10^(3/2) \approx 0.1897.
+>function f(x) &= x^3;
+>function k(x) &= diff(f(x),x,2)/(1+diff(f(x),x)^2)^(3/2);
+>k(1)  
+0.18973665961
+% Satu kurva yang sama dapat dinyatakan dalam empat bentuk: kartesius y
+% = f(x), kutub
+%% latex: r = r(\theta),
+% %image% tugas 6-096.png
+% // latex: r = r(\theta),
+%% parametrik (x(t), y(t)), dan implisit F(x,y) = 0. Hitung
+%% latex: K
+% %image% tugas 6-097.png
+% // latex: K
+%% dengan rumus masing-masing bentuk di notebook. Hasilnya harus sama.
+% 
+% * 6. Barisan dan Deret
+% 
+% Teori. Barisan
+%% latex: {a_n}
+% %image% tugas 6-098.png
+% // latex: {a_n}
+%% konvergen ke L bila
+%% latex: a_n \rightarrow L
+% %image% tugas 6-099.png
+% // latex: a_n \rightarrow L
+%% saat
+%% latex: n \rightarrow \infty.
+% %image% tugas 6-100.png
+% // latex: n \rightarrow \infty.
+%% Deret
+%% latex: \sum {a_n}
+% %image% tugas 6-101.png
+% // latex: \sum {a_n}
+%% konvergen bila barisan jumlah parsial
+%% latex: S_n
+% %image% tugas 6-102.png
+% // latex: S_n
+%% konvergen. Deret geometri
+%% latex: \sum {ar}^k
+% %image% tugas 6-103.png
+% // latex: \sum {ar}^k
+%% konvergen ke a/(1-r) bila |r| < 1. Deret harmonik
+%% latex: \sum1/k
+% %image% tugas 6-104.png
+% // latex: \sum1/k
+%% divergen, sedangkan
+%% latex: \sum1/k^2 = \pi^2/6.
+% %image% tugas 6-105.png
+% // latex: \sum1/k^2 = \pi^2/6.
+>n=1:10; a=1/n; a  
+[1,  0.5,  0.333333,  0.25,  0.2,  0.166667,  0.142857,  0.125,
+0.111111,  0.1]
+>$showev('limit(n/(n+1),n,inf))    
+ %image% tugas 6-106.png
+% // latex: \lim_{n\rightarrow \infty }{\frac{n}{n+1}}=1
+>sequence("x[n-1]/2+1",[1],12)   
+[1,  1,  1.5,  1.75,  1.875,  1.9375,  1.96875,  1.98438,  1.99219,
+1.99609,  1.99805,  1.99902]
+>cumsum(1/(1:10)^2)  
+[1,  1.25,  1.36111,  1.42361,  1.46361,  1.49139,  1.5118,  1.52742,
+1.53977,  1.54977]
+>$showev('sum(1/2^k,k,0,inf))
+ %image% tugas 6-107.png
+% // latex: \sum_{k=0}^{\infty }{\frac{1}{2^{k}}}=\sum_{k=0}^{\infty }{\frac{1  }{2^{k}}}
+>$showev('sum(1/k^2,k,1,inf))
+ %image% tugas 6-108.png
+% // latex: \sum_{k=1}^{\infty }{\frac{1}{k^2}}=\sum_{k=1}^{\infty }{\frac{1}{k  ^2}}
+>$showev('sum(k^2,k,1,n))   
+ %image% tugas 6-109.png
+% // latex: \sum_{k=1}^{n}{k^2}=\sum_{k=1}^{n}{k^2}
+>plot2d(cumsum(1/(1:50)^2)):
+ %image% tugas 6-110.png
+% Catatan: beberapa deret di notebook (misalnya
+%% latex: \sum{1/n!}
+% %image% tugas 6-111.png
+% // latex: \sum{1/n!}
+%% dan deret ganti tanda) tidak dihitung otomatis oleh sum Maxima.Untuk
+%% latex: \sum{1/n!}
+% %image% tugas 6-112.png
+% // latex: \sum{1/n!}
+%% hasil yang benar adalah e. Dalam kasus ini cukup tulis jumlah parsial
+% secara numerik: sum(1/(0:15)!), yang menghasilkan 2.71828182846.
+% 
+% Deret Taylor.
+%% latex: f(x) = \sum{f^{(k)}(a)(x-a)^k/k!}
+% %image% tugas 6-113.png
+% // latex: f(x) = \sum{f^{(k)}(a)(x-a)^k/k!}
+>$'sin(x)=taylor(sin(x),x,0,7)
+ %image% tugas 6-114.png
+% // latex: \sin x=-\frac{x^7}{5040}+\frac{x^5}{120}-\frac{x^3}{6}+x
+>plot2d(["sin(x)",&taylor(sin(x),x,0,3),&taylor(sin(x),x,0,7)],-4,4,color=1:3):
+ %image% tugas 6-115.png
+% Polinom Taylor derajat 7 sangat dekat dengan sin x di sekitar 0, dan
+% menjauh bila |x| membesar. Ini memperlihatkan bahwa hampiran Taylor
+% bersifat lokal.
+% 
+% ** 7. Fungsi Multivariabel
+% 
+% Teori. Fungsi f(x,y) memiliki turunan parsial
+%% latex: f_n
+% %image% tugas 6-116.png
+% // latex: f_n
+%% (turunkan terhadap x, y dianggap konstan) dan f_y. Gradien
+%% latex: \Delta f = (f_n, f_y).
+% %image% tugas 6-117.png
+% // latex: \Delta f = (f_n, f_y).
+%% Titik kritis diperoleh dari
+%% latex: \Delta f = 0.
+% %image% tugas 6-118.png
+% // latex: \Delta f = 0.
+%% Integral lipat dua
+%% latex: \int \int f dA
+% %image% tugas 6-119.png
+% // latex: \int \int f dA
+%% dihitung sebagai integral berulang.
+>function f(x,y) &= x^2-y^2+x*y
+
+                              2          2
+                           - y  + x y + x
+
+>fx &= diff(f(x,y),x), fy &= diff(f(x,y),y) 
+
+                               y + 2 x
+
+
+                               x - 2 y
+
+>plot3d("x^2-y^2+x*y",-2,2,-2,2):
+ %image% tugas 6-120.png
+>plot2d("x^2-y^2+x*y",-2,2,-2,2,level="auto"): 
+ %image% tugas 6-121.png
+% Solusi sistem 2x + y = 0 dan x - 2y = 0 hanya (0,0). Hessian:
+%% latex: f_{xx} = 2, f_{yy} = -2, f_{x}y = 1,
+% %image% tugas 6-122.png
+% // latex: f_{xx} = 2, f_{yy} = -2, f_{x}y = 1,
+%% sehingga
+%% latex: D = (2)(-2) - 1^2 = -5 < 0.
+% %image% tugas 6-123.png
+% // latex: D = (2)(-2) - 1^2 = -5 < 0.
+%% Jadi (0,0) adalah titik pelana.
+% 
+% Integral lipat dua.
+%% latex: \int_{0}^{1} \int_{0}^{2} xy dy dx:
+% %image% tugas 6-124.png
+% // latex: \int_{0}^{1} \int_{0}^{2} xy dy dx:
+>$showev('integrate(integrate(x*y,y,0,2),x,0,1))     
+ %image% tugas 6-125.png
+% // latex: 2\,\int_{0}^{1}{x\;dx}=1
+% Integral dalam: 
+%% latex: \int_{0}^{2} xy dy = 2x. 
+% %image% tugas 6-126.png
+% // latex: \int_{0}^{2} xy dy = 2x. 
+%% Lalu 
+%% latex: \int_{0}^{1} 2x dx = 1.
+% %image% tugas 6-127.png
+% // latex: \int_{0}^{1} 2x dx = 1.
+% 
+% olume di bawah permukaan. Volume di bawah 
+%% latex: z = x^2 + y^2 
+% %image% tugas 6-128.png
+% // latex: z = x^2 + y^2 
+%% di atas persegi [0,1]×[0,1]:
+%% ntegral lipat dua.
+%% latex: \int_{0}^{1} \int_{0}^{2} xy dy dx:
+% %image% tugas 6-129.png
+% // latex: \int_{0}^{1} \int_{0}^{2} xy dy dx:
+>$showev('integrate(integrate(x^2+y^2,y,0,1),x,0,1))  
+ %image% tugas 6-130.png
+% // latex: \frac{\int_{0}^{1}{3\,x^2+1\;dx}}{3}=\frac{2}{3}
+>

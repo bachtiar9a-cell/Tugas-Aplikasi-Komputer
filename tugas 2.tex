@@ -1,0 +1,260 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{Pengenalan dan Latihan Menggunakan EMT}
+\eulersubheading{Pendahuluan}
+\begin{eulercomment}
+Perangkat lunak komputasi membantu pelajar, mahasiswa, dan pengajar
+menyelesaikan persoalan matematika yang rumit serta memvisualisasikan
+konsep abstrak secara interaktif. Berdasarkan panduan
+EMT00-FisrtSteps\_2.pdf, pengenalan awal ke Euler Math Toolbox
+disajikan dalam format notebook EMT (berekstensi .en) yang memuat
+uraian teks, baris perintah (\textgreater{}), keluaran hasil perhitungan (numerik,
+simbolik, atau grafik), serta gambar pendukung. Melalui notebook
+pengantar ini, pengguna dapat mempelajari cara kerja lingkungan
+perintah, pengaturan tampilan, hingga pemanfaatan mesin komputasi
+simbolik untuk berbagai keperluan pembelajaran dan perhitungan
+matematika.\\
+\end{eulercomment}
+\eulersubheading{Pengertian EMT}
+\begin{eulercomment}
+Euler Math Toolbox (disingkat EMT atau Euler) adalah sistem perangkat
+lunak matematika terintegrasi yang memadukan kernel numerik Euler
+dengan program komputer aljabar Maxima. Bagian kernel numerik,
+antarmuka grafis (GUI), dan komunikasi dengan Maxima dikembangkan oleh
+R. Grothmann, seorang profesor matematika di Universitas Eichstätt,
+Jerman, dengan memanfaatkan berbagai algoritma numerik serta pustaka
+open source. Sementara itu, Maxima adalah program open source yang
+matang untuk komputasi simbolik (eksak) dan aritmetika bilangan bulat
+tak terbatas yang dikelola oleh komunitas pengembang di internet.\\
+Fitur yang Dimiliki EMT\\
+Berdasarkan panduan EMT00-FisrtSteps\_2.pdf, berikut adalah fitur-fitur
+utama EMT:\\
+Perpaduan Komputasi Numerik dan Simbolik: Menggabungkan kernel numerik
+presisi ganda IEEE (~16 digit internal) dengan Maxima untuk
+perhitungan simbolik dan eksak.\\
+Antarmuka Notebook (.en) dan Pengelolaan Jendela: Menyimpan teks
+komentar, baris perintah (\textgreater{}), hasil keluaran, dan gambar dalam satu
+berkas notebook, dilengkapi pintasan seperti F11 (tata letak/grafik),
+Ctrl+G (sembunyikan/tampilkan jendela grafik), TAB (beralih antara
+teks dan grafik), F5 atau klik kanan untuk mengedit komentar, serta
+Shift+Ctrl+Enter untuk menyisipkan baris perintah baru.\\
+Markup Komentar dan Penyisipan Gambar: Mendukung penulisan judul,
+subjudul, ekspresi latex:, mathjax:, maxima:, tautan web/See:, serta
+penyisipan gambar lokal (image:) dari folder images di lokasi berkas
+notebook.\\
+Baris Perintah Fleksibel \& Perintah Multibaris: Mendukung banyak
+perintah dalam satu baris dengan koma (,) untuk mencetak hasil, titik
+koma (;) untuk menyembunyikan hasil, \% untuk merujuk hasil sebelumnya
+dalam baris yang sama, komentar sebaris (//), serta perintah
+multibaris yang disambung ... menggunakan Ctrl+Enter (dan digabung
+dengan Ctrl+Backspace).\\
+Konversi Satuan (SI \& Non-SI): Mendukung konversi satuan ke standar
+internasional (SI) maupun antar-satuan menggunakan akhiran satuan
+(seperti miles, km\textdollar{}, inch\textdollar{}, mm\textdollar{}) dan operator -\textgreater{}.\\
+Pengaturan Format Tampilan Angka: Menyediakan format dan operator
+tampilan seperti longest, long, short, shortest, fraction, serta
+defformat atau reset untuk mengembalikan format bawaan.\\
+Manajemen Variabel \& Bantuan Terintegrasi: Menyediakan listvar
+(termasuk pencarian pola seperti listvar m\textdollar{}) untuk melihat
+variabel/satuan, remvalue untuk menghapus variabel, serta F1 atau klik
+dua kali pada fungsi untuk membuka jendela panduan.\\
+Bahasa Matriks dan Vektor: Mendukung pendefinisian vektor dan matriks
+dengan tanda kurung siku [...] (koma memisahkan kolom/elemen sebaris,
+titik koma memisahkan baris) serta rentang nilai dengan titik dua (:).\\
+Bilangan Kompleks: Mendukung unit imajiner I (ditampilkan sebagai i)
+serta fungsi re(x), im(x), complex(x), conj(x), arg(x), real(x), dan
+deg(...).\\
+Integrasi Maxima \& Tampilan LaTeX: Mendukung ekspresi simbolik diawali
+\&, mode kompatibilitas Maxima diawali ::, mode sintaks asli Maxima
+diawali :::, penyimpanan ekspresi simbolik dengan \&=, substitusi
+dengan with, serta keluaran rumus berformat LaTeX dengan \textdollar{}\&
+(memerlukan perangkat lunak LaTeX terpasang).\\
+Dukungan Program Eksternal: Dapat dihubungkan dengan program lain
+seperti LaTeX, Povray, Tiny C Compiler, dan Python untuk mempercepat
+perhitungan atau meningkatkan kualitas tampilan dan grafik.\\
+\end{eulercomment}
+\eulersubheading{Pengerjaan Soal Latihan}
+\begin{eulercomment}
+1. Latihan Menyisipkan Baris Perintah \& Melakukan Perhitungan Sendiri
+(Hlm. 3)Berikut contoh baris perintah EMT untuk menghitung luas dan
+keliling persegi panjang dengan panjang\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+p = 12,5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan lebar\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+l = 8,4
+\]
+\end{eulerformula}
+\begin{eulercomment}
+, serta menguji operasi pangkat dan akar:
+\end{eulercomment}
+\begin{eulerprompt}
+>p=12.5; l=8.4; luas=p*l, keliling=2*(p+l)
+\end{eulerprompt}
+\begin{euleroutput}
+  105
+  41.8
+\end{euleroutput}
+\begin{eulerprompt}
+>2^(2^3), sqrt(144)+3*4
+\end{eulerprompt}
+\begin{euleroutput}
+  256
+  24
+\end{euleroutput}
+\begin{eulercomment}
+2. Latihan Membuka Reference \& Menggunakan Fungsi Matematika EMT (Hlm.
+4)\\
+Berikut contoh baris perintah EMT untuk menguji fungsi trigonometri,
+eksponen, logaritma, dan konversi satuan:
+\end{eulercomment}
+\begin{eulerprompt}
+>sin(30°), cos(60°), tan(deg(45))
+\end{eulerprompt}
+\begin{euleroutput}
+  0.5
+  0.5
+  -1.36204487626
+\end{euleroutput}
+\begin{eulerprompt}
+>exp(1), log(E), log10(1000)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.71828182846
+  1
+  3
+\end{euleroutput}
+\begin{eulerprompt}
+>5miles, 10km -> miles, 6inch -> "cm"
+\end{eulerprompt}
+\begin{euleroutput}
+  8046.72
+  6.21371192237
+  15.24cm
+\end{euleroutput}
+\begin{eulercomment}
+3. Latihan Soal Matematika dari Buku Teks di EMT (Hlm. 14)\\
+Soal 1: Aljabar, Pemfaktoran, dan Penyelesaian Persamaan
+KuadratSelesaikan dan sederhanakan bentuk aljabar berikut menggunakan
+EMT dan Maxima:Faktorkan ekspresi\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2 - 7x + 12
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sederhanakan bentuk rasional\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{x^2 - 4}{x - 2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+.Cari akar-akar persamaan kuadrat\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2 - 5x + 6 = 0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+secara simbolik dan periksa nilainya secara numerik.
+\end{eulercomment}
+\begin{eulerprompt}
+>&factor(x^2-7*x+12)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 4) (x - 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&solve(x^2-5*x+6=0, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 2]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>x1=2; x2=3; x1^2-5*x1+6, x2^2-5*x2+6
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+  0
+\end{euleroutput}
+\begin{eulercomment}
+Soal 2: Turunan dan Integral Simbolik Fungsi PolinomialTentukan
+turunan pertama dan integral tak tentu dari fungsi \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+ f(x) = x^4 - 3x^2 + 2x
+\]
+\end{eulerformula}
+\begin{eulercomment}
+, lalu substitusikan nilai \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x = 2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+ke hasil turunannya:  
+\end{eulercomment}
+\begin{eulerprompt}
+>f &= x^4-3*x^2+2*x
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              4      2
+                             x  - 3 x  + 2 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&diff(f, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 3
+                              4 x  - 6 x + 2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&integrate(f, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                5
+                               x     3    2
+                               -- - x  + x
+                               5
+  
+\end{euleroutput}
+\eulersubheading{Kesimpulan}
+\begin{eulercomment}
+Euler Math Toolbox (EMT) merupakan lingkungan komputasi matematika
+terpadu yang menggabungkan kecepatan perhitungan numerik berbasis
+matriks dengan kekuatan komputasi simbolik Maxima dalam satu notebook
+interaktif. Dengan dukungan pengaturan format angka, konversi satuan,
+bilangan kompleks, komentar ber-markup, integrasi LaTeX, serta
+keterhubungan dengan pustaka dan program pendukung seperti Python,
+Tiny C Compiler, dan Povray, EMT sangat membantu dalam mempercepat
+perhitungan sekaligus memperjelas pemahaman konsep matematika melalui
+praktik langsung.
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}
